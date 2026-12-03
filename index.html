@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>支援士 冒険の書</title>
 <meta name="theme-color" content="#0a0f2c">
 <link rel="manifest" href="manifest.webmanifest">
@@ -220,6 +220,10 @@ input[type=search]{width:100%;min-height:44px;font-size:16px;background:#05081d;
   #app.wide .qtext{font-size:19px;line-height:1.75}
   #app.wide .ch{font-size:18px;min-height:60px;align-items:center}
 }
+
+/* ズーム防止（ダブルタップ拡大を止める） */
+html,body{touch-action:manipulation}
+textarea,input{font-size:16px}
 </style>
 <style>
 /* ホーム画面アプリ用：ステータスバーやホームバーに重ならないように */
@@ -234,6 +238,10 @@ input[type=search]{width:100%;min-height:44px;font-size:16px;background:#05081d;
 </head>
 <body>
 <div id="app" aria-live="polite"><p class="px" style="padding:40px 0;text-align:center">冒険の書を開いています…</p></div>
+<script>
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+</script>
 <script>
 const SESS={"2016h28h":"平成28年度 春期","2016h28a":"平成28年度 秋期","2017h29h":"平成29年度 春期","2017h29a":"平成29年度 秋期","2018h30h":"平成30年度 春期","2018h30a":"平成30年度 秋期","2019h31h":"平成31年度 春期","2019r01a":"令和元年度 秋期","2020r02o":"令和2年度 10月","2021r03h":"令和3年度 春期","2021r03a":"令和3年度 秋期","2022r04h":"令和4年度 春期","2022r04a":"令和4年度 秋期","2023r05h":"令和5年度 春期","2023r05a":"令和5年度 秋期","2024r06h":"令和6年度 春期","2024r06a":"令和6年度 秋期","2025r07h":"令和7年度 春期","2025r07a":"令和7年度 秋期"};
 const KANA=["ア","イ","ウ","エ"];
