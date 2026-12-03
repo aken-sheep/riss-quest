@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>支援士 冒険の書</title>
 <meta name="theme-color" content="#0a0f2c">
 <link rel="manifest" href="manifest.webmanifest">
@@ -211,10 +211,21 @@ input[type=search]{width:100%;min-height:44px;font-size:16px;background:#05081d;
 .ch.cut{opacity:.3;text-decoration:line-through}
 @media (min-width:768px){.skills{grid-template-columns:repeat(3,minmax(0,1fr))}.skill{grid-template-columns:1fr;justify-items:center;text-align:center}.skill svg{grid-row:auto;width:56px;height:56px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* iPad横向きなど：左（モンスター）を画面の高さいっぱいに使い、右（問題）を広めに */
+@media (min-width:1000px) and (orientation:landscape){
+  #app.wide .battle{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:36px}
+  #app.wide .bl{min-height:calc(100vh - 120px);display:flex;flex-direction:column}
+  #app.wide .bl .stage{flex:1;min-height:300px;max-height:520px;margin-top:auto;margin-bottom:auto}
+  #app.wide .qtext{font-size:19px;line-height:1.75}
+  #app.wide .ch{font-size:18px;min-height:60px;align-items:center}
+}
 </style>
 <style>
 /* ホーム画面アプリ用：ステータスバーやホームバーに重ならないように */
 .top{padding-top:calc(10px + env(safe-area-inset-top))}
+/* iPadのホーム画面アプリはステータスバーが上に重なるので、その分を空ける */
+@media (display-mode:standalone) and (min-width:700px){.top{padding-top:calc(10px + max(env(safe-area-inset-top),24px))}.ov{padding-top:calc(16px + max(env(safe-area-inset-top),24px))}#toasts{top:calc(10px + max(env(safe-area-inset-top),24px))}}
 #app{padding-bottom:calc(40px + env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
 @media (min-width:700px){#app{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}}
 .ov{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
@@ -2948,7 +2959,7 @@ const A1K=Object.keys(D).filter(k=>!D[k].a2),A2K=Object.keys(D).filter(k=>D[k].a
 let curD="net";
 
 /* ---------- save ---------- */
-const fresh=()=>({xp:0,lv:1,q:{},les:{},boss:{},sound:true,best:{},memo:{},ach:{},title:"",daily:null,streak:{last:"",days:0,charm:1},exam:"2027-02-20",tower:0,maou:0,maouWin:0,st:{}});
+const fresh=()=>({xp:0,lv:1,q:{},les:{},boss:{},sound:true,best:{},memo:{},ach:{},title:"",daily:null,streak:{last:"",days:0,charm:1},exam:"2027-02-20",tower:0,maou:0,maouWin:0,shuf:true,st:{}});
 const ST0={correct:0,maxCombo:0,betRun:0,betRunMax:0,crits:0,rev:0,memos:0,mids:0,midNoDmg:0,rankS:0,questAll:0};
 function norm(o){const f=fresh();const s=Object.assign(f,o||{});s.st=Object.assign({},ST0,s.st||{});s.streak=Object.assign({last:"",days:0,charm:1},s.streak||{});["q","les","boss","best","memo","ach"].forEach(k=>{if(!s[k]||typeof s[k]!=="object")s[k]={}});if(typeof s.exam!=="string")s.exam="2027-02-20";return s}
 let S=norm();
@@ -3196,6 +3207,7 @@ function openMenu(){
   let code="";try{code=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}
   const o=overlay(`${BACK}<h1 style="margin-top:0">メニュー</h1>
   <div class="stack"><div><h2>効果音</h2><button class="btn" id="snd">${S.sound?'ON（タップでOFF）':'OFF（タップでON）'}</button></div>
+  <div><h2>選択肢のシャッフル</h2><p class="dim">ONだと選択肢の並びが毎回変わる（記号は元の問題のまま）。位置で答えを覚えるのを防げる。</p><button class="btn" id="shf">${S.shuf!==false?'ON（タップでOFF）':'OFF（タップでON）'}</button></div>
   <div><h2>試験日</h2><input type="date" id="exd" value="${S.exam}" style="width:100%;min-height:44px;font-size:16px;background:#05081d;color:var(--ink);border:2px solid #f3f1e877;border-radius:8px;padding:6px 10px"><p class="dim" id="exm"></p></div>
   <div><h2>2台で同期（合言葉）</h2><p>${cloud?'同期：ON（合言葉が同じ端末と進み具合を共有中）':'同期：OFF（この端末だけに保存中）'}</p><input id="syp" type="password" placeholder="合言葉（8文字以上）" style="width:100%;min-height:44px;font-size:16px;background:#05081d;color:var(--ink);border:2px solid #f3f1e877;border-radius:8px;padding:6px 10px"><div class="row" style="margin-top:8px"><button class="btn gold" id="sys">同期を始める</button>${cloud?'<button class="btn" id="syx">同期をやめる</button>':''}</div><p class="dim" id="sym">スマホとiPadで同じ合言葉を入れると、新しい方の記録に自動でそろう。</p></div>
   <div><h2>セーブデータを書き出す</h2><p class="dim">消えたときや機種変更に備えて、このコードを控えておこう。</p><textarea id="exp" readonly>${code}</textarea><button class="btn" id="cp" style="margin-top:8px">コピー</button></div>
@@ -3205,6 +3217,7 @@ function openMenu(){
   q("#sys").onclick=async()=>{q("#sym").textContent="つないでいます…";const er=await syncStart(q("#syp").value);if(er){q("#sym").textContent=er;return}q("#sym").textContent="同期しました！";setTimeout(()=>{o.remove();openMenu()},700)};
   if(q("#syx"))q("#syx").onclick=()=>{syncStop();o.remove();openMenu()};
   q("#snd").onclick=()=>{S.sound=!S.sound;save();o.remove();openMenu()};
+  q("#shf").onclick=()=>{S.shuf=S.shuf===false;save();o.remove();openMenu()};
   q("#exd").onchange=e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)){S.exam=e.target.value;save();q("#exm").textContent="試験日を変更した。";if(view==="map")renderMap()}};
   q("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(code);q("#cp").textContent="コピーした！"}catch(e){q("#exp").select();q("#cp").textContent="選択したので長押しでコピー"}};
   q("#ld").onclick=()=>{try{const v=JSON.parse(decodeURIComponent(escape(atob(q("#imp").value.trim()))));if(typeof v.lv!=="number"||!v.q)throw 0;S=norm(v);save();q("#msg").textContent="読み込んだ！";setTimeout(()=>{o.remove();B=null;go("map")},600)}catch(e){q("#msg").textContent="コードが正しくないようです。"}};
@@ -3270,6 +3283,7 @@ function startBattle(cfg){
   view="battle";app.classList.add("wide");renderQ();window.scrollTo(0,0);
 }
 function curQ(){const it=B.queue[B.i];return B.mode==="practice"?it:QMAP[it]}
+function chOrder(q){const idx=q.c.map((_,i)=>i);if(S.shuf===false||q.c.every(c=>c.length<=2))return idx;return shuffle(idx)}
 function renderQ(){
   if(B.maouDown===1)B.maouDown=2;
   const q=curQ(),maou=B.mode==="maou",boss=B.mode==="boss",prac=B.mode==="practice",tower=B.mode==="tower";
@@ -3288,7 +3302,7 @@ function renderQ(){
   ${buffChips()}
   <div class="stage ${big?'boss':''}" id="stg">${maou&&B.hp>0?`<div class="bosshp"><div class="px" style="font-size:13px">${foe.name}　残りHP ${B.hp}/${B.maxHp}</div><div class="bar"><i id="bhp" style="width:${B.hp/B.maxHp*100}%"></i></div></div>`:''}${boss||B.mid?`<div class="bosshp"><div class="px" style="font-size:13px">${foe.name}${B.mid?`<span id="bhl">　残りHP ${B.midHp}/3　（あと${4-B.midTries}問で逃走）</span>`:''}</div><div class="bar"><i id="bhp" style="width:${(B.mid?B.midHp/3:B.hp/B.maxHp)*100}%"></i></div></div>`:''}<div class="ground"></div>${art}</div></div>
   <div class="br"><div class="win" id="qw"><div class="qtext">${glossify(q.q)}</div>${q.fig||''}
-  <div class="choices">${q.c.map((c,i)=>`<button class="ch" data-ch="${i}"><b>${KANA[i]}</b><span>${c}</span></button>`).join("")}</div>
+  <div class="choices">${chOrder(q).map(i=>`<button class="ch" data-ch="${i}"><b>${KANA[i]}</b><span>${q.c[i]}</span></button>`).join("")}</div>
   ${prac?'':`<button class="bet" id="bet" aria-pressed="false">自信あり！に賭ける（当たれば×2）</button>`}
   ${prac?'':`<div class="src">${srcOf(q.id)}</div>`}</div>
   <div id="after"></div></div></div>`;
