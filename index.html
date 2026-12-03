@@ -212,6 +212,14 @@ input[type=search]{width:100%;min-height:44px;font-size:16px;background:#05081d;
 @media (min-width:768px){.skills{grid-template-columns:repeat(3,minmax(0,1fr))}.skill{grid-template-columns:1fr;justify-items:center;text-align:center}.skill svg{grid-row:auto;width:56px;height:56px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
+<style>
+/* ホーム画面アプリ用：ステータスバーやホームバーに重ならないように */
+.top{padding-top:calc(10px + env(safe-area-inset-top))}
+#app{padding-bottom:calc(40px + env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+@media (min-width:700px){#app{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}}
+.ov{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#toasts{top:calc(10px + env(safe-area-inset-top))}
+</style>
 </head>
 <body>
 <div id="app" aria-live="polite"><p class="px" style="padding:40px 0;text-align:center">冒険の書を開いています…</p></div>

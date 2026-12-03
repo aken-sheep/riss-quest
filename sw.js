@@ -1,5 +1,5 @@
 // 支援士 冒険の書：オフラインでも遊べるようにするService Worker
-const CACHE="bouken-v1";
+const CACHE="bouken-v2";
 const CORE=["./","./index.html","./manifest.webmanifest","./firebase-config.js","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
