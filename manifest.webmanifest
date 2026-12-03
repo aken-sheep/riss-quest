@@ -1,0 +1,17 @@
+{
+  "name": "支援士 冒険の書",
+  "short_name": "冒険の書",
+  "description": "情報処理安全確保支援士 科目A-1・A-2の過去問RPG",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0f2c",
+  "theme_color": "#0a0f2c",
+  "lang": "ja",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
