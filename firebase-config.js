@@ -1,10 +1,9 @@
-// ↓ Firebaseコンソールの「プロジェクトの設定 → マイアプリ → SDK の設定と構成（構成）」に出てくる値を貼り付けてください。
-// 同期を使わない場合は、このままでもゲームは遊べます（その端末だけに保存されます）。
+// Firebaseの設定（riss-quest）
 window.FIREBASE_CONFIG = {
-  apiKey: "ここにapiKey",
-  authDomain: "ここにauthDomain",
-  projectId: "ここにprojectId",
-  storageBucket: "ここにstorageBucket",
-  messagingSenderId: "ここにmessagingSenderId",
-  appId: "ここにappId"
+  apiKey: "AIzaSyDx49sX7eHoNIBKJiPYQm65IrAV5Se6fYY",
+  authDomain: "riss-quest.firebaseapp.com",
+  projectId: "riss-quest",
+  storageBucket: "riss-quest.firebasestorage.app",
+  messagingSenderId: "921701879147",
+  appId: "1:921701879147:web:f0d041651d3cbda119102e"
 };
